@@ -18,11 +18,34 @@ nav,footer{justify-content:space-between;padding:21px 0;font-size:15px;font-weig
 .blue{background:var(--blue);padding:17px 25px;box-shadow:0 6px 16px #0964ef28}
 a svg,button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 header{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(var(--paper),#edf5ff)}
-.landscape{position:absolute;inset:0;z-index:-1}
+.scroll-prompt{display:none}
+.motion .scroll-prompt{
+    display:block;position:absolute;inset:43svh 0 auto;z-index:1;pointer-events:none;
+    font-size:min(11.4vw,17svh,155px);font-weight:650;line-height:1;letter-spacing:-.055em;
+    text-align:left;white-space:nowrap
+}
+.opening-stage nav{position:relative;z-index:2;background:var(--paper)}
+.scroll-prompt{color:var(--ink)}
+.scroll-prompt em{font-size:1.1em;color:var(--blue)}
+.scroll-prompt.offstage{visibility:hidden}
+.title-line{display:block;position:relative;width:fit-content}
+@media(max-width:900px){.title-line{margin-inline:auto}}
+.motion .opening::after{content:"";display:block;height:95svh}
+.motion .opening-stage{position:sticky;top:0;min-height:100svh;overflow:clip;background:var(--paper)}
+.motion .opening-stage header{min-height:calc(100svh - 86px)}
+.motion .opening-stage :is(.intro,.preview){
+    opacity:var(--reveal,1);
+    visibility:var(--opening-visibility,visible)
+}
+.landscape{position:absolute;inset:0;z-index:-1;transform-origin:top}
 .landscape svg{width:100%;height:100%}
-.wave{animation:tide 9s ease-in-out infinite alternate}
-.reverse{animation-direction:alternate-reverse;animation-duration:13s}
-@keyframes tide{from{transform:translate(-32px,9px)}to{transform:translate(38px,-10px)}}
+.wave{animation:tide 4.8s ease-in-out -1.6s infinite alternate}
+.reverse{animation-direction:alternate-reverse;animation-duration:6.4s}
+@keyframes tide{
+    0%{transform:translate(-88px,24px)}
+    50%{transform:translate(0,-28px)}
+    100%{transform:translate(88px,14px)}
+}
 .hero,.features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
 .hero{padding:12px 0 75px;min-height:clamp(680px,53vw,820px)}
 .intro{padding-bottom:6%;}
@@ -30,7 +53,10 @@ header{position:relative;isolation:isolate;overflow:hidden;background:linear-gra
 .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 5px #0964ef13;margin-left:5px}
 h1,h2,h3,p{margin:0}
 h1,h2{letter-spacing:-.035em;font-weight:650;line-height:.99}
-h1{font-size:clamp(70px,7.65vw,110px);margin:26px 0 22px}
+h1{font-size:min(5.1vw,70px);line-height:1.08;margin:26px 0 22px}
+.intro h1 strong{display:inline-block;font-weight:650;font-size:1.15em;color:var(--blue)}
+.intro h1 em{font-style:italic;font-size:1.1em;color:var(--ink)}
+.intro p strong{color:var(--ink)}
 em{font-family:Georgia,serif;font-weight:400;color:var(--blue);letter-spacing:-.045em}
 p{color:var(--muted);font-size:clamp(17px,1.4vw,20px);max-width:465px;line-height:1.55}
 .actions{gap:26px;margin:32px 0 14px;font-weight:600;letter-spacing:-.35px}
@@ -97,6 +123,7 @@ footer{margin:45px auto!important}
 .hero,.features{grid-template-columns:minmax(0,1fr)}
 .hero{padding:50px 0;text-align:center}
 .intro{padding:0}
+h1{font-size:min(10.2vw,70px)}
 .eyebrow,.actions{justify-content:center}
 .intro p,.demo,.options{margin:auto}
 .landscape{top:44%}
@@ -112,7 +139,7 @@ nav{padding:15px 0}
 .brand{font-size:18px;gap:4px}
 .brand img{width:36px;height:36px}
 .ink{padding:10px 14px;font-size:13px}
-h1{font-size:clamp(51px,14.6vw,80px);margin:22px 0 18px}
+h1{margin:22px 0 18px}
 .actions{flex-direction:column;margin-top:24px}
 small{font-size:12px}
 .plans{grid-template-columns:1fr}
@@ -164,8 +191,6 @@ small{font-size:12px}
 .guide.pressed svg{animation:tap .36s ease-out}
 @keyframes ping{from{opacity:1;transform:scale(.18)}to{opacity:0;transform:scale(1.75)}}
 @keyframes tap{40%{transform:scale(.68) rotate(-9deg)}}
-.typing span{position:relative}
-.typing .next::before{content:"";position:absolute;visibility:visible;left:0;top:12%;height:.85em;width:.038em;background:var(--blue);border-radius:2px}
 .preview .screens{aspect-ratio:692 / 830}
 .motion .options button{position:relative;padding-right:38px}
 .motion .options button::after{content:"+";position:absolute;right:6px;top:21px;font-weight:400;transition:transform .35s}
@@ -241,7 +266,7 @@ small{font-size:12px}
 @keyframes float-stamp{from{transform:translateY(3px) rotate(-2deg)}to{transform:translateY(-6px) rotate(0)}}
 }
 
-h1 em,h2 em{white-space:nowrap}
+h2 em{white-space:nowrap}
 .offstage .wave,.offline-stamp.offstage,#trial.offstage::before,#trial.offstage::after{
     animation-play-state:paused
 }

@@ -35,7 +35,7 @@ function connectPreview(controls, gallery) {
 const selectMode = connectPreview('.mode', '.preview .screens');
 const mode = document.querySelector('.mode');
 const light = mode.lastElementChild;
-mode.addEventListener('click', () => { opening = false; });
+mode.addEventListener('click', () => { manualMode = true; });
 const selectFeature = connectPreview('.options', '.demo');
 
 const guide = document.querySelector('.guide');
@@ -53,13 +53,13 @@ const stamp = document.querySelector('.offline-stamp');
 const ink = document.querySelector('.underline path');
 const plans = document.querySelectorAll('.plans article');
 const trial = document.querySelector('#trial');
-const heading = document.querySelector('h1');
+const intro = document.querySelector('.intro');
 const clamp = n => Math.max(0, Math.min(n, 1));
 const ease = n => clamp(n) ** 2 * (3 - 2 * clamp(n));
 const mix = (a, b, t) => a + (b - a) * t;
 let frame = 0;
 let chapter = -1;
-let opening = false;
+let manualMode = false;
 let settleUntil = 0;
 let firstContact = false;
 
@@ -76,84 +76,79 @@ function schedule() {
     if (!frame && !reduced.matches) frame = requestAnimationFrame(paint);
 }
 
-// Preserve the full headline's dimensions and accessible name during typing.
-function introduce() {
-    opening = true;
-    const text = heading.innerHTML;
-    const letters = [];
-    heading.setAttribute('aria-label', 'Scroll with the flow.');
-    heading.classList.add('typing');
-    function split(parent) {
-        for (const node of [...parent.childNodes]) {
-            if (node.nodeType === Node.TEXT_NODE) {
-                const spans = [...node.data].map(character => {
-                    const span = document.createElement('span');
-                    span.textContent = character;
-                    span.style.visibility = 'hidden';
-                    letters.push(span);
-                    return span;
-                });
-                node.replaceWith(...spans);
-            } else split(node);
-        }
+const opening = document.querySelector('.opening');
+const stage = opening.firstElementChild;
+const icon = document.querySelector('.launch-icon');
+const scrollPrompt = stage.querySelector('.scroll-prompt');
+const spinText = scrollPrompt.querySelector('span');
+const landscape = stage.querySelector('.landscape');
+let lastOpening = -1;
+let lastTime = -1;
+
+const header = intro.closest('header');
+
+function paintOpening(distance) {
+    const progress = distance ? clamp(scrollY / distance) : 1;
+    if (progress === 1 && lastOpening === 1) return false;
+    lastOpening = progress;
+    const exit = ease(progress / .32);
+    scrollPrompt.style.transform = `translateY(calc(-50% - ${exit * 80}svh))`;
+    scrollPrompt.classList.toggle('offstage', exit === 1);
+
+    const settle = ease(progress / .42);
+    // Keep waves in the first viewport even when the mobile preview sits below it.
+    const waveOffset = innerHeight * .43 - header.offsetTop - landscape.offsetTop;
+    const waveScale = innerHeight * .57 / landscape.offsetHeight;
+    landscape.style.transform = settle === 1 ? '' :
+        `translateY(${waveOffset * (1 - settle)}px) scaleY(${mix(waveScale, 1, settle)})`;
+    const reveal = ease((progress - .18) / .24);
+    stage.style.setProperty('--reveal', reveal);
+    stage.style.setProperty('--opening-visibility', reveal ? 'visible' : 'hidden');
+
+    const time = (progress - .42) * 3500 / .58;
+    if (progress === 1) {
+        preview.parentElement.classList.remove('launching');
+        preview.style.transform = '';
+        preview.style.opacity = '';
+        mode.style.opacity = '';
+        if (!manualMode && lastTime >= 0) selectMode(1);
+        lastTime = 3500;
+        return false;
     }
-    split(heading);
-    const start = performance.now();
-    const icon = document.querySelector('.launch-icon');
     preview.parentElement.classList.add('launching');
-    let previousCount = -1;
-    let launched = false;
-    let switched = false;
-    function animate(now) {
-        const time = now - start;
-        if (time >= 3500 || scrollY > 1 || reduced.matches || !opening) {
-            if (time >= 3500 && opening && !switched && !reduced.matches) selectMode(1);
-            opening = false;
-            heading.innerHTML = text;
-            heading.classList.remove('typing');
-            heading.removeAttribute('aria-label');
-            preview.style.transform = '';
-            preview.style.opacity = '';
-            mode.style.opacity = '';
-            preview.parentElement.classList.remove('launching');
-            schedule();
-            return;
-        }
-        const area = preview.parentElement.getBoundingClientRect();
-        const button = light.getBoundingClientRect();
-        const typed = Math.min(letters.length, Math.floor(Math.max(0, time - 120) / 94));
-        if (typed !== previousCount) {
-            letters.forEach((letter, i) => {
-                letter.style.visibility = i < typed ? 'visible' : 'hidden';
-                letter.classList.toggle('next', i === typed);
-            });
-            previousCount = typed;
-        }
-        const cx = area.left + area.width / 2;
-        const cy = area.top + area.height * .43;
-        const aim = ease(time / 650);
-        const press = Math.sin(clamp((time - 650) / 260) * Math.PI);
-        const expand = ease((time - 800) / 730);
-        const bounce = Math.sin(clamp((time - 1530) / 330) * Math.PI);
-        icon.style.transform = 'scale(' + (1 - press * .13 + expand * .25) + ')';
-        icon.style.opacity = 1 - ease((time - 800) / 220);
-        preview.style.opacity = ease((time - 820) / 220);
-        preview.style.transform = 'scale(' + (.18 + .82 * expand + .022 * bounce) + ')';
-        mode.style.opacity = ease((time - 1250) / 400);
-        const travel = ease((time - 1730) / 900);
-        const rest = ease((time - 2880) / 600);
-        move(mix(cx + 26 - (1 - aim) * 145, button.left + button.width / 2, travel)
+    const area = preview.parentElement.getBoundingClientRect();
+    const button = light.getBoundingClientRect();
+    const cx = area.left + area.width / 2;
+    const cy = area.top + area.height * .43;
+    const press = Math.sin(clamp((time - 650) / 260) * Math.PI);
+    const expand = ease((time - 800) / 730);
+    const bounce = Math.sin(clamp((time - 1530) / 330) * Math.PI);
+    icon.style.transform = 'scale(' + (1 - press * .13 + expand * .25) + ')';
+    icon.style.opacity = 1 - ease((time - 800) / 220);
+    preview.style.opacity = ease((time - 820) / 220);
+    preview.style.transform = 'scale(' + (.18 + .82 * expand + .022 * bounce) + ')';
+    mode.style.opacity = ease((time - 1250) / 400);
+    const travel = ease((time - 1730) / 900);
+    const rest = ease((time - 2880) / 600);
+    if (progress < .42) {
+        // Use layout offsets so the pointer doesn't follow the prompt offscreen.
+        const startX = scrollPrompt.offsetLeft + spinText.offsetLeft + spinText.offsetWidth / 2;
+        const startY = scrollPrompt.offsetTop - scrollPrompt.offsetHeight / 2
+            + spinText.offsetTop + spinText.offsetHeight + 12;
+        move(mix(startX, cx + 26, settle),
+             mix(startY, cy + 18, settle) + Math.sin(settle * Math.PI) * 48);
+    } else {
+        move(mix(cx + 26, button.left + button.width / 2, travel)
                 + Math.sin(travel * Math.PI) * 78 + rest * 64,
-             mix(cy + 18 + (1 - aim) * 95, button.top + button.height / 2, travel) + rest * 12);
-        if (!launched && time >= 650) { launched = true; clickPulse(); }
-        if (!switched && time >= 2630) {
-            switched = true;
-            selectMode(1);
-            clickPulse();
-        }
-        requestAnimationFrame(animate);
+             mix(cy + 18, button.top + button.height / 2, travel) + rest * 12);
     }
-    animate(start);
+    if (time >= 650 && lastTime < 650) clickPulse();
+    if (!manualMode && (time >= 2630) !== (lastTime >= 2630)) {
+        selectMode(time >= 2630 ? 1 : 0);
+        if (time >= 2630) clickPulse();
+    }
+    lastTime = time;
+    return true;
 }
 
 // Pause continuous effects outside the visible page.
@@ -161,7 +156,7 @@ if ('IntersectionObserver' in window) {
     const visibility = new IntersectionObserver(entries => {
         for (const entry of entries) entry.target.classList.toggle('offstage', !entry.isIntersecting);
     }, { rootMargin: '80px' });
-    for (const element of [document.querySelector('.landscape'), stamp, trial]) visibility.observe(element);
+    for (const element of [landscape, stamp, trial]) visibility.observe(element);
 }
 
 const inkLength = ink.getTotalLength();
@@ -199,7 +194,9 @@ let point;
 // Use the target's current bounds so the pointer follows each expanding row.
 function paint(now) {
     frame = 0;
-    if (opening || reduced.matches) return;
+    if (reduced.matches) return;
+    const openingDistance = opening.offsetHeight - stage.offsetHeight;
+    if (paintOpening(openingDistance)) return;
     const h = innerHeight;
     const story = tour.getBoundingClientRect();
     const lock = vault.getBoundingClientRect();
@@ -239,7 +236,7 @@ function paint(now) {
     const next = rows[Math.min(2, active + 1)];
     const travel = active === index && index < 2 ? ease((phase - index - .64) / .36) : 0;
     const distance = pinned ? tourTop : tourTop + firstTop - story.top - h * .82;
-    const approach = ease(scrollY / Math.max(1, distance));
+    const approach = ease((scrollY - openingDistance) / Math.max(1, distance - openingDistance));
     let x = mix(button.left + button.width / 2 + 64, target[0], approach);
     let y = mix(button.top + button.height / 2 + 12, target[1], approach);
     y += Math.sin(approach * Math.PI) * h * .32;
@@ -272,7 +269,7 @@ function paint(now) {
 function configureMotion() {
     document.documentElement.classList.toggle('motion', !reduced.matches);
     if (reduced.matches) {
-        opening = false;
+        paintOpening(0);
         shackle.setAttribute('d', closedShackle);
         lastLockProgress = -1;
         [orbit, padlock, pulse, shackle, tick, ink, trial, ...plans].forEach(el => el.removeAttribute('style'));
@@ -284,7 +281,7 @@ steps.forEach(step => step.addEventListener('click', () => {
     schedule();
 }));
 configureMotion();
-if (!reduced.matches && !scrollY && !location.hash) introduce();
+if (!reduced.matches) paintOpening(opening.offsetHeight - stage.offsetHeight);
 reduced.addEventListener('change', configureMotion);
 window.addEventListener('scroll', schedule, { passive: true });
 window.addEventListener('resize', schedule);
