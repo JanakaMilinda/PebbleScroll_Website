@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PebbleScroll — Smooth mouse scrolling for Mac</title>
+<meta name="description" content="Tune your mouse wheel, horizontal scrolling and side buttons on macOS. Try PebbleScroll free for one month. Works offline.">
+<link rel="icon" href="assets/AppIcon.png">
+<link rel="stylesheet" href="styles.css">
+<script defer src="site.js"></script>
+<script defer src="checkout.js"></script>
+</head>
+<body id="top">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></symbol>
+</svg>
+<nav class="wrap"><a class="brand" href="#top"><img src="assets/AppIcon.png" alt="">PebbleScroll</a>
+<div class="links"><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#pricing">Pricing</a></div>
+<a class="pill ink" href="downloads/PebbleScroll-1.0.dmg" download>Download for Mac <svg><use href="#down"/></svg></a></nav>
+<div class="guide" aria-hidden="true">
+<svg viewBox="0 0 40 46" fill="#1266ef" stroke="white" stroke-width="2.6" stroke-linejoin="round">
+<path d="M3 3 35 23 21 25 15 39Z"/>
+</svg></div>
+<main>
+<header>
+<div class="landscape" aria-hidden="true">
+<svg viewBox="0 0 1500 800" preserveAspectRatio="none">
+<defs>
+<linearGradient id="sky" x2="1" y2=".25"><stop stop-color="#c4eaff"/><stop offset="1" stop-color="#87c6ff"/></linearGradient>
+<linearGradient id="sea" x2=".8" y2="1"><stop stop-color="#64b9ff"/><stop offset="1" stop-color="#1464ed"/></linearGradient>
+<linearGradient id="deep" x2=".9" y2=".6"><stop stop-color="#3f9dff"/><stop offset="1" stop-color="#073ab9"/></linearGradient>
+<path id="curve" d="M-100 700C350 870 580 450 1030 610S1450 490 1650 460"/>
+</defs>
+<path fill="url(#sky)" d="M0 740C440 730 655 654 824 390S1220 -38 1580 25V850H0Z"/>
+<g class="wave"><path fill="#90ceff" d="M-120 770Q420 700 730 521T1600 223V900H-120Z"/>
+<path fill="url(#sea)" d="M-120 700C250 900 630 400 990 488S1400 340 1630 268V900H-120Z"/></g>
+<g class="wave reverse"><path fill="url(#deep)" d="M-100 700C350 870 580 450 1030 610S1450 490 1650 460V900H-100Z"/>
+<g id="ripples" fill="none" stroke="#fff" stroke-opacity=".34"/></g>
+</svg></div>
+<div class="wrap hero">
+<div class="intro">
+<div class="eyebrow"><i></i> PebbleScroll 1.0 for Mac</div>
+<h1>Scroll with<br>the <em>flow.</em></h1>
+<p>Smooth out every scroll, fine-tune each direction and customize your mouse buttons on Mac.</p>
+<div class="actions"><a class="pill blue" href="downloads/PebbleScroll-1.0.dmg" download><svg><use href="#down"/></svg>Download for Mac</a><a href="#features">Explore features <span>↓</span></a></div>
+<small>One month free · macOS 13+ · Intel &amp; Apple silicon<br>Local test build · Not notarized by Apple<br><b>Windows coming soon</b></small>
+</div>
+<div class="preview">
+<img class="launch-icon" src="assets/AppIcon.png" alt="">
+<div class="screens"><img src="assets/dark.png" alt="PebbleScroll horizontal scrolling controls in dark mode"><img src="assets/light.png" alt="PebbleScroll horizontal scrolling controls in light mode" aria-hidden="true"></div>
+<div class="mode" role="group" aria-label="App preview appearance">
+<button aria-pressed="true"><svg><use href="#moon"/></svg>Dark</button>
+<button aria-pressed="false"><svg><use href="#sun"/></svg>Light</button>
+</div></div></div>
+
+</header>
+<div class="tour" id="features">
+<section class="wrap features">
+<div><div class="tag">Mouse controls</div><h2>Find your <br>sweet <em>spot.</em></h2>
+<div class="options" role="group" aria-label="Explore app features">
+<button aria-pressed="true"><b>↕</b>Vertical scrolling<span>Set the distance of each wheel click and how long it glides through a document.</span></button>
+<button aria-pressed="false"><b>↔</b>Horizontal scrolling<span>Move faster across wide spreadsheets with a separate speed and direction for sideways scrolling.</span></button>
+<button aria-pressed="false"><b>↶</b>Mouse buttons<span>Press a side button to identify it, then assign an action like Back or Forward.</span></button>
+</div></div>
+<div class="demo screens" data-view="vertical">
+    <img loading="lazy" src="assets/vertical.png" alt="Vertical distance set to 80 points">
+    <img loading="lazy" src="assets/horizontal.png" aria-hidden="true" alt="Horizontal distance set to 200 points">
+    <div class="axis-light" aria-hidden="true"></div>
+    <div class="distance" aria-hidden="true"><i></i></div>
+    <div class="shade" aria-hidden="true"></div>
+    <img class="sheet" loading="lazy" src="assets/buttons.png" aria-hidden="true" alt="Buttons 4 and 5 assigned to Back and Forward">
+</div>
+</section>
+</div>
+<section id="privacy"><div class="wrap">
+<div class="vault" aria-hidden="true">
+<svg viewBox="0 0 320 320" fill="none">
+<g stroke="#86c9ff" stroke-width="1.5" stroke-linecap="round">
+<circle cx="160" cy="160" r="147" stroke-dasharray="1 9"/>
+<circle cx="160" cy="160" r="119" opacity=".4"/>
+<circle cx="160" cy="160" r="91" opacity=".65"/>
+</g>
+<g class="orbit" fill="#bceaff"><circle cx="160" cy="13" r="5"/><circle cx="279" cy="160" r="7"/><circle cx="160" cy="251" r="4"/></g>
+<circle class="lock-pulse" cx="160" cy="170" r="68" stroke="#bceaff" stroke-width="3" opacity="0"/>
+<g class="padlock">
+<path class="shackle" d="M134 178V124a26 26 0 0 1 52 0v28" stroke="#c9eaff" stroke-width="11" stroke-linecap="round"/>
+<rect x="112" y="141" width="96" height="77" rx="20" fill="white"/>
+<path class="tick" d="m142 180 12 12 24-26" stroke="#0964ef" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
+</g>
+</svg></div>
+<div class="tag">Offline by design</div><h2>Your mouse activity<br>stays on <em>your Mac.</em></h2>
+<p>PebbleScroll processes mouse activity on your Mac. Every time it starts, it asks macOS to block direct network access and checks that the block is working. If either step fails, the app quits.</p>
+<ul class="privacy-list" role="list">
+    <li>No analytics or telemetry</li>
+    <li>No cloud account required</li>
+    <li>Settings saved on your Mac</li>
+    <li>License verified offline</li>
+</ul>
+</div></section>
+<section id="permissions" aria-labelledby="permission-title">
+<div class="wrap permission-grid">
+    <div class="permission-copy">
+        <div class="tag">Understanding the warning</div>
+        <h2 id="permission-title">Why so much<br><em>access?</em></h2>
+        <p>To change how your mouse works across apps, PebbleScroll needs Accessibility access. macOS warns you because this permission can also let an app read or control other apps.</p>
+        <p><strong>PebbleScroll keeps no scrolling history.</strong> It also restricts its own ability to read and change files in sensitive folders, including Documents, Pictures and Mail.</p>
+        <details>
+            <summary>What should I check before allowing access?</summary>
+            <p>Read the full macOS warning and grant access only if you trust the copy you installed. Accessibility still grants broad control, even when the app is offline. You can revoke it in System Settings at any time.</p>
+            <p>Other apps still have their own connections. For example, a browser may load more content as you scroll. Purchases happen separately in your browser.</p>
+        </details>
+    </div>
+    <figure class="permission-art">
+        <img class="permission-shot" src="assets/pebblescroll-warning.png" width="852" height="955" loading="lazy" alt="macOS System &amp; App Protection Override warning listing the access requested for PebbleScroll.">
+        <div class="offline-stamp"><img src="assets/AppIcon.png" alt="">PebbleScroll works offline</div>
+    </figure>
+</div>
+</section>
+<section id="pricing" class="wrap">
+<div class="tag">Pricing</div><h2>Choose your <em>plan.<svg class="underline" viewBox="0 0 170 24" aria-hidden="true"><path pathLength="1" d="M4 18 Q78 -2 163 10 Q112 10 65 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></em></h2>
+<p>Both plans unlock every feature for one installation.</p>
+<div class="plans">
+<article><h3>Annual</h3><strong>$4.99</strong> / year<p>Renew manually when your year ends.</p><button class="pill blue" data-plan="annual">Buy annual with PayPal</button></article>
+<article><h3>Lifetime</h3><strong>$14.99</strong> once<p>One payment. No expiration date.</p><button class="pill blue" data-plan="lifetime">Buy lifetime with PayPal</button></article>
+</div>
+<small>Prices in USD · One-time payments · No automatic renewals</small>
+<div class="recovery"><button data-plan="resend">Resend my license</button> <button data-plan="transfer">Move to another Mac</button></div>
+</section>
+<section id="trial" class="wrap"><h2>Try it for a <em>month.</em></h2>
+<p>Your free month begins when you grant Accessibility access. No account or payment card required.</p>
+<a class="pill blue" download href="downloads/PebbleScroll-1.0.dmg"><svg><use href="#down"/></svg>Download for Mac</a>
+<small>v1.0 · Local test build · Not notarized by Apple</small>
+<strong>Windows coming soon</strong></section>
+<dialog id="checkout" aria-labelledby="checkout-title">
+<button id="dismiss" aria-label="Close checkout">×</button>
+<h2 id="checkout-title">Checkout</h2>
+<form id="order">
+<label for="installation">Installation ID</label>
+<p id="instructions">In PebbleScroll settings, open your license and choose Copy ID.</p>
+<input id="installation" required maxlength="40" autocomplete="off" spellcheck="false" placeholder="PS-…" aria-describedby="instructions">
+<div id="transfer" hidden>
+<label for="destination">New installation ID</label>
+<input id="destination" maxlength="40" autocomplete="off" spellcheck="false" placeholder="PS-…">
+<p>Use your previous ID above. We’ll email a confirmation code to the original PayPal address. Two transfers per order per calendar year. Stop using the old copy because offline licenses cannot be revoked remotely.</p>
+<div id="verification" hidden><label for="code">Email confirmation code</label>
+<input id="code" maxlength="36" autocomplete="one-time-code"></div>
+</div>
+<p id="terms">Check your ID carefully. This license works only for that installation. We save the ID and order details, including your PayPal email, to issue and recover your license. Resend delivers the email.</p>
+<button class="pill blue" id="submit-order">Continue to PayPal</button>
+</form>
+<p id="notice" role="status"></p>
+<button class="pill ink" id="retry" hidden>Retry confirmation</button>
+<div id="receipt" hidden>
+<label for="license">License key</label>
+<textarea id="license" readonly rows="4"></textarea>
+<button class="pill blue" id="copy-license">Copy license</button>
+<p>Open the license panel in PebbleScroll, paste the key, then choose Activate.</p>
+</div>
+</dialog>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><img loading="lazy" src="assets/AppIcon.png" alt="">PebbleScroll</a><a href="#top">Back to top ↑</a></footer>
+</body></html>
