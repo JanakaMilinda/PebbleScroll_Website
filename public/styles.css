@@ -160,8 +160,8 @@ small{font-size:12px}
 @media(max-width:610px){.privacy-list{grid-template-columns:1fr;width:fit-content;max-width:100%}}
 .vault{position:absolute;right:4%;top:50%;transform:translateY(-50%);width:30%;max-width:325px}
 .vault svg{display:block;width:100%}
-.orbit{transform-origin:center}
-.padlock,.lock-pulse{transform-origin:160px 170px}
+.orbit,.lock-pulse{transform-origin:center}
+.padlock{transform-origin:160px 170px}
 .tick{stroke-dasharray:1}
 @media(min-width:901px){
 #privacy p{max-width:55%}
